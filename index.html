@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+    <link rel="icon" type="image/png" href="pro.png">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Modern Contact Form</title>
+  <script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: #f0f8ff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .container {
+      display: flex;
+      max-width: 1100px;
+      width: 100%;
+      background-color: white;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 15px 35px rgba(0, 0, 150, 0.1);
+    }
+
+    .contact-info {
+      flex: 1;
+      background: linear-gradient(135deg, #4a6fa5, #2c3e50);
+      color: white;
+      padding: 40px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .contact-info h2 {
+      font-size: 28px;
+      margin-bottom: 10px;
+    }
+
+    .contact-info p {
+      line-height: 1.6;
+      opacity: 0.9;
+      margin-bottom: 30px;
+    }
+
+    .info-item {
+      display: flex;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .info-item i {
+      background-color: rgba(255, 255, 255, 0.1);
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-right: 15px;
+      font-size: 20px;
+    }
+
+    .info-text h4 {
+      font-size: 18px;
+      margin-bottom: 5px;
+    }
+
+    .social-links {
+      display: flex;
+      margin-top: 30px;
+    }
+
+    .social-links a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      background-color: rgba(255, 255, 255, 0.1);
+      border-radius: 50%;
+      margin-right: 15px;
+      color: white;
+      text-decoration: none;
+      transition: all 0.3s ease;
+    }
+
+    .social-links a:hover {
+      background-color: white;
+      color: #4a6fa5;
+      transform: translateY(-5px);
+    }
+
+    .form-container {
+      flex: 1.2;
+      padding: 50px 40px;
+    }
+
+    .form-container h2 {
+      color: #2c3e50;
+      font-size: 32px;
+      margin-bottom: 10px;
+    }
+
+    .form-container p {
+      color: #7f8c8d;
+      margin-bottom: 30px;
+    }
+
+    .form-group {
+      margin-bottom: 25px;
+      position: relative;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      color: #2c3e50;
+      font-weight: 500;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 15px 20px;
+      border: 2px solid #e0e0e0;
+      border-radius: 10px;
+      font-size: 16px;
+      transition: all 0.3s;
+    }
+
+    .form-control:focus {
+      border-color: #4a6fa5;
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(74, 111, 165, 0.2);
+    }
+
+    textarea.form-control {
+      min-height: 150px;
+      resize: vertical;
+    }
+
+    .submit-btn {
+      background: linear-gradient(to right, #4a6fa5, #2c3e50);
+      color: white;
+      border: none;
+      padding: 16px 40px;
+      font-size: 18px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+    }
+
+    .submit-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 20px rgba(74, 111, 165, 0.3);
+    }
+
+    .submit-btn:active {
+      transform: translateY(0);
+    }
+
+    .submit-btn i {
+      margin-right: 10px;
+    }
+
+    .status-message {
+      padding: 15px;
+      border-radius: 10px;
+      margin-top: 20px;
+      text-align: center;
+      display: none;
+      font-weight: 500;
+    }
+
+    .success {
+      background-color: #d4edda;
+      color: #155724;
+      border: 1px solid #c3e6cb;
+      display: block;
+    }
+
+    .error {
+      background-color: #f8d7da;
+      color: #721c24;
+      border: 1px solid #f5c6cb;
+      display: block;
+    }
+
+    .loading {
+      background-color: #e2f0ff;
+      color: #004085;
+      border: 1px solid #b8daff;
+      display: block;
+    }
+
+    .char-count {
+      text-align: right;
+      font-size: 14px;
+      color: #7f8c8d;
+      margin-top: 5px;
+    }
+
+    .footer-note {
+      text-align: center;
+      margin-top: 20px;
+      color: #95a5a6;
+      font-size: 14px;
+    }
+
+    @media (max-width: 900px) {
+      .container {
+        flex-direction: column;
+      }
+      
+      .contact-info, .form-container {
+        padding: 30px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .contact-info, .form-container {
+        padding: 25px 20px;
+      }
+      
+      .form-container h2 {
+        font-size: 26px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="contact-info">
+      <h2>Get in Touch</h2>
+      <p>Have a project in mind? Want to collaborate? Or just want to say hello? We'd love to hear from you. Fill out the form and we'll get back to you as soon as possible.</p>
+      
+      <div class="info-item">
+        <i class="fas fa-map-marker-alt"></i>
+        <div class="info-text">
+          <h4>Our Location</h4>
+          <p>Tharad, IND</p>
+        </div>
+      </div>
+      
+      <div class="info-item">
+        <i class="fas fa-phone-alt"></i>
+        <div class="info-text">
+          <h4>Phone Number</h4>
+          <p>+91 6356952788</p>
+        </div>
+      </div>
+      
+      <div class="info-item">
+        <i class="fas fa-envelope"></i>
+        <div class="info-text">
+          <h4>Email Address</h4>
+          <p>prodeveloping97@gmail.com</p>
+        </div>
+      </div>
+      
+      <div class="social-links">
+        <a href="https://www.instagram.com/pro_deweloping?igsh=MTNuYWVmY3p4eXV3bA=="><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-whatsapp"></i></a>
+      </div>
+    </div>
+    
+    <div class="form-container">
+      <h2>Send a Message</h2>
+      <p>Fill out the form below and we'll respond within 24 hours.</p>
+      
+      <form id="contactForm">
+        <div class="form-group">
+          <label for="name">Full Name *</label>
+          <input type="text" id="name" name="name" class="form-control" placeholder="Enter your full name" required>
+        </div>
+        
+        <div class="form-group">
+          <label for="email">Email Address *</label>
+          <input type="email" id="email" name="email" class="form-control" placeholder="Enter your email address" required>
+        </div>
+        
+        <div class="form-group">
+          <label for="message">Your Message *</label>
+          <textarea id="message" name="message" class="form-control" placeholder="Type your message here..." required></textarea>
+          <div class="char-count"><span id="charCount">0</span>/500</div>
+        </div>
+        
+        <button type="submit" class="submit-btn">
+          <i class="fas fa-paper-plane"></i> Send Message
+        </button>
+      </form>
+      
+      <div id="statusMessage" class="status-message"></div>
+      
+      <div class="footer-note">
+        <p>Your information is safe with us. We never share your details with third parties.</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Initialize EmailJS with your user ID
+    (function(){
+      emailjs.init("FfnVW2oPii98q0uHl");
+    })();
+    
+    // Character counter for message textarea
+    document.getElementById('message').addEventListener('input', function() {
+      const charCount = this.value.length;
+      document.getElementById('charCount').textContent = charCount;
+      
+      // Limit to 500 characters
+      if (charCount > 500) {
+        this.value = this.value.substring(0, 500);
+        document.getElementById('charCount').textContent = 500;
+      }
+    });
+    
+    // Form submission handler
+    document.getElementById('contactForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      const submitBtn = document.querySelector('.submit-btn');
+      const statusMessage = document.getElementById('statusMessage');
+      
+      // Show loading state
+      submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
+      submitBtn.disabled = true;
+      
+      statusMessage.className = 'status-message loading';
+      statusMessage.textContent = 'Sending your message...';
+      statusMessage.style.display = 'block';
+      
+      // Send email using EmailJS
+      emailjs.sendForm(
+        "service_snv7hbg",
+        "template_5owt9s4",
+        this
+      ).then(function() {
+        // Success
+        statusMessage.className = 'status-message success';
+        statusMessage.innerHTML = '<i class="fas fa-check-circle"></i> Your message has been sent successfully! We\'ll get back to you soon.';
+        
+        submitBtn.innerHTML = '<i class="fas fa-check"></i> Message Sent';
+        
+        // Reset form after 3 seconds
+        setTimeout(() => {
+          document.getElementById('contactForm').reset();
+          document.getElementById('charCount').textContent = '0';
+          submitBtn.innerHTML = '<i class="fas fa-paper-plane"></i> Send Message';
+          submitBtn.disabled = false;
+          
+          // Hide success message after 5 seconds
+          setTimeout(() => {
+            statusMessage.style.display = 'none';
+          }, 5000);
+        }, 3000);
+        
+      }, function(error) {
+        // Error
+        statusMessage.className = 'status-message error';
+        statusMessage.innerHTML = `<i class="fas fa-exclamation-circle"></i> Sorry, there was an error sending your message. Please try again. Error: ${error.text || 'Unknown error'}`;
+        
+        submitBtn.innerHTML = '<i class="fas fa-paper-plane"></i> Try Again';
+        submitBtn.disabled = false;
+        
+        // Hide error message after 8 seconds
+        setTimeout(() => {
+          statusMessage.style.display = 'none';
+        }, 8000);
+      });
+    });
+    
+    // Add focus effects to form inputs
+    const formControls = document.querySelectorAll('.form-control');
+    formControls.forEach(control => {
+      control.addEventListener('focus', function() {
+        this.parentElement.style.transform = 'translateY(-2px)';
+      });
+      
+      control.addEventListener('blur', function() {
+        this.parentElement.style.transform = 'translateY(0)';
+      });
+    });
+  </script>
+</body>
+</html>
